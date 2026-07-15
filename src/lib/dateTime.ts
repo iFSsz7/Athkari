@@ -7,7 +7,9 @@ export const RIYADH_TIME_ZONE = 'Asia/Riyadh';
 export type SupportedLocale = 'ar' | 'en';
 
 const LOCALE_TAG: Record<SupportedLocale, string> = {
-  ar: 'ar-SA-u-nu-latn', // force Western (Latin) digits by default, per product requirement
+  // -ca-gregory forces the Gregorian calendar (ar-SA otherwise defaults to Islamic Umm al-Qura
+  // per CLDR) and -nu-latn forces Western digits — both explicit product requirements.
+  ar: 'ar-SA-u-ca-gregory-nu-latn',
   en: 'en-US',
 };
 

@@ -17,6 +17,7 @@ export function usePushTokenRegistration() {
   const permissionGranted = useNotificationPreferencesStore((s) => s.permissionGranted);
 
   useEffect(() => {
+    if (Platform.OS === 'web') return; // Expo push tokens aren't supported on web
     if (!permissionGranted || !isSupabaseConfigured || !supabase) return;
     if (!Device.isDevice) return; // push tokens aren't meaningful on a simulator/emulator
 

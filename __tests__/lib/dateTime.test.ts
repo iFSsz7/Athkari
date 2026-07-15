@@ -55,6 +55,25 @@ describe('dateTime', () => {
       expect(label).not.toBe('Tomorrow');
       expect(label.length).toBeGreaterThan(0);
     });
+
+    it('uses the Gregorian calendar for Arabic, never Hijri (ar-SA defaults to Islamic Umm al-Qura otherwise)', () => {
+      // A fixed date whose Gregorian and Hijri month names are unambiguous and easy to tell apart.
+      const label = formatMatchDayLabel('2026-01-15', 'ar');
+      const hijriMonthNames = [
+        'محرم',
+        'صفر',
+        'ربيع',
+        'جمادى',
+        'رجب',
+        'شعبان',
+        'رمضان',
+        'شوال',
+        'ذو القعدة',
+        'ذو الحجة',
+      ];
+      expect(hijriMonthNames.some((month) => label.includes(month))).toBe(false);
+      expect(label).toContain('يناير'); // Gregorian "January" in Arabic
+    });
   });
 
   describe('formatKickoffTime', () => {

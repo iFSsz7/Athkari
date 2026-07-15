@@ -47,17 +47,15 @@ Deno.serve(async (req) => {
     );
     if (deviceError || !device) throw deviceError ?? new Error('Failed to upsert device');
 
-    const { error: tokenError } = await admin
-      .from('push_tokens')
-      .upsert(
-        {
-          device_id: device.id,
-          expo_push_token: expoPushToken,
-          is_active: isActive,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: 'expo_push_token' },
-      );
+    const { error: tokenError } = await admin.from('push_tokens').upsert(
+      {
+        device_id: device.id,
+        expo_push_token: expoPushToken,
+        is_active: isActive,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'expo_push_token' },
+    );
     if (tokenError) throw tokenError;
 
     return jsonResponse({ ok: true });
