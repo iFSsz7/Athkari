@@ -14,8 +14,8 @@ export default function TermsOfUseScreen() {
         <Text style={[theme.typography.caption, { color: theme.colors.textSecondary }]}>{t('legal.draftNotice')}</Text>
       </View>
       <Text style={[theme.typography.body, { color: theme.colors.textPrimary, marginTop: 16 }]}>
-        By using Saudi Match (&ldquo;the App&rdquo;) you agree to these draft Terms of Use, provided for testing and
-        review purposes only.
+        By using KickOFF (&ldquo;the App&rdquo;) you agree to these draft Terms of Use, provided for testing and review
+        purposes only.
         {'\n\n'}
         The App provides football information (fixtures, scores, standings, and related content) for informational
         purposes only. Match data is provided on a best-effort basis; the App does not guarantee accuracy, completeness,

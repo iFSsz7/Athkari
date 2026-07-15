@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   teamColumn: { flex: 1, alignItems: 'center', gap: 8 },
-  tabBar: { borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12 },
+  tabBar: { borderBottomWidth: 1, paddingHorizontal: 12 },
   tabItem: { paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: 2, borderColor: 'transparent' },
   tabContent: { padding: 16 },
   h2hRow: { paddingVertical: 4 },

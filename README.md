@@ -1,9 +1,9 @@
-# ملعب السعودية (Saudi Match)
+# ركلة البداية (KickOFF)
 
 An Arabic-first, iPhone-first mobile app for following the Saudi Pro League — live scores,
-fixtures, standings, team pages, and favorite-team notifications. "ملعب السعودية" (Arabic) /
-"Saudi Match" (English) are **temporary names** pending final branding — see
-`PRIVACY_AND_LICENSING_CHECKLIST.md`.
+fixtures, standings, team pages, and favorite-team notifications. "ركلة البداية" (Arabic) /
+"KickOFF" (English) is the app's name; see `PRIVACY_AND_LICENSING_CHECKLIST.md` for outstanding
+trademark-clearance and licensing items.
 
 This README is written for someone setting up the project for the first time, including people
 who don't already have Node.js, Expo, or Supabase installed.

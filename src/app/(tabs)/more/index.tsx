@@ -192,7 +192,7 @@ export default function MoreScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 16 },
-  card: { borderWidth: StyleSheet.hairlineWidth, padding: 12 },
+  card: { borderWidth: 1, padding: 12 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   rowEnd: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   chipRow: { flexDirection: 'row', gap: 8 },

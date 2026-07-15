@@ -117,7 +117,7 @@ Deno.serve(async (req) => {
       sound: 'default',
       title: titleAr, // TODO: pick per-recipient locale once profiles.preferred_language is joined in
       body: bodyAr,
-      data: { fixtureId, eventType, deepLink: `saudimatch://match/${fixtureId}` },
+      data: { fixtureId, eventType, deepLink: `kickoff://match/${fixtureId}` },
     }));
     void titleEn;
     void bodyEn;

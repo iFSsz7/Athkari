@@ -1,41 +1,58 @@
 import { Platform } from 'react-native';
 
 /**
- * Centralized design tokens. Original palette — not derived from any league's or competitor
- * app's brand colors. Primary accent is a deep pitch green paired with a warm amber for live/
- * alert states, tuned separately for light and dark surfaces.
+ * Centralized design tokens for the KickOFF brand: dark-first, purple/green accents, thin
+ * borders, minimal shadows. See the design reference mockups for the source palette.
  */
 
 export const palette = {
-  green50: '#EAF7EF',
-  green100: '#CDEEDA',
-  green300: '#63C48D',
-  green500: '#1D9A5D', // primary accent
-  green600: '#167C4A',
-  green700: '#0F5E38',
-  green900: '#0A3D25',
+  purple400: '#9B85FF',
+  purple500: '#7B5CFF', // primary accent
+  purple700: '#5A36E6', // dark purple
+  purple900: '#2A1F5C',
+  purpleTint: 'rgba(123, 92, 255, 0.16)',
 
-  amber400: '#F5A623', // live indicator / warnings
-  amber600: '#C97F0C',
+  green400: '#3EE0A0',
+  green500: '#00D27A', // primary green
+  green700: '#00A45A', // dark green
+  green900: '#0B3B27',
+  greenTint: 'rgba(0, 210, 122, 0.16)',
 
-  red400: '#F0554A',
-  red600: '#C43A30', // red cards, errors
+  red400: '#F87171',
+  red500: '#EF4444', // error / live status
+  redTint: 'rgba(239, 68, 68, 0.16)',
 
-  blue400: '#4C8DFF', // continental qualification default
+  amber400: '#FBBF24',
+  amber500: '#F59E0B', // warning
+  amberTint: 'rgba(245, 158, 11, 0.16)',
+
+  blue400: '#60A5FA',
+  blue500: '#3B82F6', // information / continental qualification default
+
+  successGreen: '#22C55E',
 
   neutral0: '#FFFFFF',
-  neutral50: '#F7F8F9',
-  neutral100: '#EEF0F2',
-  neutral200: '#E1E4E8',
-  neutral300: '#C7CCD1',
-  neutral400: '#9AA1A9',
-  neutral500: '#6B7278',
-  neutral600: '#4D545A',
-  neutral700: '#363C41',
-  neutral800: '#22262A',
-  neutral900: '#141719',
-  neutral950: '#0B0D0E',
+  neutral50: '#F5F7FA', // primary text (dark mode) / light-mode background
+  neutral100: '#E4E7EC',
+  neutral200: '#C7CCD1',
+  neutral300: '#A1A7B3', // secondary text
+  neutral400: '#6B7280', // muted text
+  neutral500: '#4B5563',
+  neutral700: '#2F3542', // active border
+  neutral800: '#242A36', // border
+  neutral850: '#18202B', // elevated card
+  neutral875: '#141A24', // card background
+  neutral900: '#121821', // secondary background
+  neutral950: '#0B0F14', // main background
 } as const;
+
+/** Gradients — used sparingly (CTA buttons, brand mark, subtle background wash). */
+export const gradients = {
+  purple: [palette.purple500, palette.purple700] as const,
+  green: [palette.green500, palette.green700] as const,
+  brand: [palette.purple500, palette.green500] as const,
+  background: [palette.neutral875, palette.neutral950] as const,
+};
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -45,64 +62,78 @@ export interface ThemeColors {
   surface: string;
   surfaceSelected: string;
   border: string;
+  borderActive: string;
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
   textInverse: string;
   accent: string;
   accentMuted: string;
+  accentSecondary: string;
+  toggleActive: string;
   live: string;
   success: string;
   danger: string;
   warning: string;
+  info: string;
   qualificationDefault: string;
   relegationDefault: string;
   favoriteHighlight: string;
   overlay: string;
 }
 
-export const lightColors: ThemeColors = {
-  background: palette.neutral50,
-  backgroundElevated: palette.neutral0,
-  surface: palette.neutral0,
-  surfaceSelected: palette.green50,
-  border: palette.neutral200,
-  textPrimary: palette.neutral900,
-  textSecondary: palette.neutral600,
-  textMuted: palette.neutral400,
-  textInverse: palette.neutral0,
-  accent: palette.green600,
-  accentMuted: palette.green100,
-  live: palette.amber600,
-  success: palette.green600,
-  danger: palette.red600,
-  warning: palette.amber600,
-  qualificationDefault: palette.blue400,
-  relegationDefault: palette.red400,
-  favoriteHighlight: palette.green50,
-  overlay: 'rgba(11, 13, 14, 0.5)',
-};
-
+/** Dark is the primary, mockup-accurate theme. */
 export const darkColors: ThemeColors = {
   background: palette.neutral950,
   backgroundElevated: palette.neutral900,
-  surface: palette.neutral900,
-  surfaceSelected: palette.green900,
-  border: palette.neutral700,
-  textPrimary: palette.neutral0,
+  surface: palette.neutral875,
+  surfaceSelected: palette.purpleTint,
+  border: palette.neutral800,
+  borderActive: palette.neutral700,
+  textPrimary: palette.neutral50,
   textSecondary: palette.neutral300,
-  textMuted: palette.neutral500,
-  textInverse: palette.neutral900,
-  accent: palette.green300,
-  accentMuted: palette.green900,
-  live: palette.amber400,
-  success: palette.green300,
-  danger: palette.red400,
-  warning: palette.amber400,
-  qualificationDefault: palette.blue400,
-  relegationDefault: palette.red400,
-  favoriteHighlight: palette.green900,
-  overlay: 'rgba(0, 0, 0, 0.65)',
+  textMuted: palette.neutral400,
+  textInverse: palette.neutral950,
+  accent: palette.purple500,
+  accentMuted: palette.purpleTint,
+  accentSecondary: palette.green500,
+  toggleActive: palette.green500,
+  live: palette.red500,
+  success: palette.successGreen,
+  danger: palette.red500,
+  warning: palette.amber500,
+  info: palette.blue500,
+  qualificationDefault: palette.green500,
+  relegationDefault: palette.red500,
+  favoriteHighlight: palette.purpleTint,
+  overlay: 'rgba(4, 6, 9, 0.72)',
+};
+
+/** Light mode keeps the same accents on light surfaces, for the existing appearance toggle. */
+export const lightColors: ThemeColors = {
+  background: '#F7F8FA',
+  backgroundElevated: palette.neutral0,
+  surface: palette.neutral0,
+  surfaceSelected: palette.purpleTint,
+  border: palette.neutral100,
+  borderActive: palette.neutral200,
+  textPrimary: '#141A24',
+  textSecondary: '#4B5563',
+  textMuted: '#8B93A1',
+  textInverse: palette.neutral0,
+  accent: palette.purple500,
+  accentMuted: palette.purpleTint,
+  accentSecondary: palette.green700,
+  toggleActive: palette.green500,
+  live: palette.red500,
+  success: '#16A34A',
+  danger: palette.red500,
+  warning: '#D97706',
+  info: palette.blue500,
+  qualificationDefault: palette.green700,
+  relegationDefault: palette.red500,
+  favoriteHighlight: palette.purpleTint,
+  overlay: 'rgba(11, 15, 20, 0.5)',
 };
 
 export const spacing = {
@@ -116,11 +147,12 @@ export const spacing = {
   xxxl: 48,
 } as const;
 
+/** Thin, minimal radii — mockup uses subtle rounding, not heavy pill-everything. */
 export const radii = {
   sm: 8,
   md: 12,
-  lg: 16,
-  xl: 24,
+  lg: 14,
+  xl: 20,
   pill: 999,
 } as const;
 
@@ -135,46 +167,54 @@ export const iconSizes = {
 export const minTouchTarget = 44;
 
 const fontFamily = Platform.select({
-  ios: { sans: 'system-ui', arabicSans: 'system-ui' },
-  android: { sans: 'sans-serif', arabicSans: 'sans-serif' },
-  default: { sans: 'system-ui', arabicSans: 'system-ui' },
+  ios: {
+    sans: 'Cairo_400Regular',
+    sansMedium: 'Cairo_600SemiBold',
+    sansBold: 'Cairo_700Bold',
+    numeric: 'Inter_600SemiBold',
+  },
+  android: {
+    sans: 'Cairo_400Regular',
+    sansMedium: 'Cairo_600SemiBold',
+    sansBold: 'Cairo_700Bold',
+    numeric: 'Inter_600SemiBold',
+  },
+  default: {
+    sans: 'Cairo_400Regular',
+    sansMedium: 'Cairo_600SemiBold',
+    sansBold: 'Cairo_700Bold',
+    numeric: 'Inter_600SemiBold',
+  },
 });
 
+/** Cairo for Arabic UI text, Inter for scores/numerals — falls back to the system font until useAppFonts() finishes loading. */
 export const typography = {
   fontFamily,
-  display: { fontSize: 32, lineHeight: 40, fontWeight: '700' as const },
-  title1: { fontSize: 26, lineHeight: 32, fontWeight: '700' as const },
-  title2: { fontSize: 22, lineHeight: 28, fontWeight: '700' as const },
-  title3: { fontSize: 18, lineHeight: 24, fontWeight: '600' as const },
-  body: { fontSize: 16, lineHeight: 22, fontWeight: '400' as const },
-  bodyStrong: { fontSize: 16, lineHeight: 22, fontWeight: '600' as const },
-  caption: { fontSize: 13, lineHeight: 18, fontWeight: '400' as const },
-  captionStrong: { fontSize: 13, lineHeight: 18, fontWeight: '600' as const },
-  micro: { fontSize: 11, lineHeight: 14, fontWeight: '500' as const },
-  scoreLarge: { fontSize: 28, lineHeight: 32, fontWeight: '800' as const },
-  scoreMedium: { fontSize: 20, lineHeight: 24, fontWeight: '800' as const },
+  display: { fontSize: 32, lineHeight: 40, fontWeight: '700' as const, fontFamily: fontFamily?.sansBold },
+  title1: { fontSize: 24, lineHeight: 30, fontWeight: '700' as const, fontFamily: fontFamily?.sansBold },
+  title2: { fontSize: 20, lineHeight: 26, fontWeight: '600' as const, fontFamily: fontFamily?.sansMedium },
+  title3: { fontSize: 18, lineHeight: 24, fontWeight: '600' as const, fontFamily: fontFamily?.sansMedium },
+  body: { fontSize: 14, lineHeight: 20, fontWeight: '400' as const, fontFamily: fontFamily?.sans },
+  bodyStrong: { fontSize: 14, lineHeight: 20, fontWeight: '600' as const, fontFamily: fontFamily?.sansMedium },
+  caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' as const, fontFamily: fontFamily?.sans },
+  captionStrong: { fontSize: 12, lineHeight: 16, fontWeight: '600' as const, fontFamily: fontFamily?.sansMedium },
+  micro: { fontSize: 11, lineHeight: 14, fontWeight: '500' as const, fontFamily: fontFamily?.sans },
+  scoreLarge: { fontSize: 28, lineHeight: 32, fontWeight: '700' as const, fontFamily: fontFamily?.numeric },
+  scoreMedium: { fontSize: 20, lineHeight: 24, fontWeight: '700' as const, fontFamily: fontFamily?.numeric },
 } as const;
 
+/** Minimal shadows only — the mockup relies on thin borders, not elevation/glow. */
 export const shadows = {
   none: {},
-  card: Platform.select({
-    ios: {
-      shadowColor: '#000',
-      shadowOpacity: 0.06,
-      shadowRadius: 8,
-      shadowOffset: { width: 0, height: 2 },
-    },
-    android: { elevation: 2 },
-    default: {},
-  }),
+  card: {},
   elevated: Platform.select({
     ios: {
       shadowColor: '#000',
-      shadowOpacity: 0.12,
-      shadowRadius: 16,
+      shadowOpacity: 0.2,
+      shadowRadius: 12,
       shadowOffset: { width: 0, height: 4 },
     },
-    android: { elevation: 6 },
+    android: { elevation: 3 },
     default: {},
   }),
 } as const;

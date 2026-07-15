@@ -1,4 +1,4 @@
-# Database Design — Saudi Match (Supabase / PostgreSQL)
+# Database Design — KickOFF (Supabase / PostgreSQL)
 
 Migrations live in `supabase/migrations/`, applied in filename order via the Supabase CLI
 (`supabase db push` or `supabase migration up`). No Supabase project is provisioned in this

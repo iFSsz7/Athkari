@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { ErrorState } from '@/components/ErrorState';
+import { KickoffLogo } from '@/components/KickoffLogo';
+import { useAppFonts } from '@/hooks/useAppFonts';
 import { loadRemoteConfig } from '@/lib/remoteConfig';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useFavoritesStore } from '@/stores/useFavoritesStore';
@@ -15,13 +17,14 @@ import { useAppTheme } from '@/theme/ThemeProvider';
 type InitState = 'loading' | 'ready' | 'error';
 
 /**
- * Splash / app-initialization gate (product screen #1): waits for cached-settings hydration,
- * auth-session resolution, and remote config, then redirects into the tab navigator. Offline and
- * failed-initialization states are handled explicitly rather than silently hanging.
+ * Splash / app-initialization gate (product screen #1): waits for brand fonts, cached-settings
+ * hydration, auth-session resolution, and remote config, then redirects into the tab navigator.
+ * Offline and failed-initialization states are handled explicitly rather than silently hanging.
  */
 export default function SplashGate() {
   const theme = useAppTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fontsLoaded = useAppFonts();
   const [state, setState] = useState<InitState>('loading');
   const [attempt, setAttempt] = useState(0);
 
@@ -29,6 +32,7 @@ export default function SplashGate() {
   const favoritesHydrated = useFavoritesStore((s) => s.hasHydrated);
 
   useEffect(() => {
+    if (!fontsLoaded) return;
     let cancelled = false;
 
     async function init() {
@@ -61,7 +65,7 @@ export default function SplashGate() {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, fontsLoaded]);
 
   if (state === 'error') {
     return (
@@ -81,9 +85,25 @@ export default function SplashGate() {
     return <Redirect href="/(tabs)/home" />;
   }
 
+  const isArabic = i18n.language === 'ar';
+
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <Text style={[theme.typography.title1, { color: theme.colors.accent }]}>{t('common.appName')}</Text>
+      <KickoffLogo size={96} />
+
+      <View style={styles.brandBlock}>
+        {isArabic ? (
+          <Text style={[theme.typography.display, { color: theme.colors.textPrimary }]}>
+            ركلة <Text style={{ color: theme.colors.accent }}>البداية</Text>
+          </Text>
+        ) : (
+          <Text style={[theme.typography.display, { color: theme.colors.textPrimary }]}>
+            Kick<Text style={{ color: theme.colors.accentSecondary }}>OFF</Text>
+          </Text>
+        )}
+        <View style={[styles.underline, { backgroundColor: theme.colors.accent }]} />
+      </View>
+
       <ActivityIndicator size="small" color={theme.colors.accent} style={styles.spinner} />
       {settingsHydrated && favoritesHydrated ? null : (
         <Text style={[theme.typography.caption, { color: theme.colors.textMuted }]}>{t('common.loading')}</Text>
@@ -112,6 +132,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 16,
+  },
+  brandBlock: {
+    alignItems: 'center',
+    gap: 10,
+  },
+  underline: {
+    width: 40,
+    height: 3,
+    borderRadius: 2,
   },
   spinner: {
     marginTop: 8,

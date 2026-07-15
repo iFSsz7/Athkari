@@ -67,7 +67,7 @@ export function FavoriteTeamSection({ teamId, locale }: FavoriteTeamSectionProps
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     padding: 12,
     gap: 10,
   },

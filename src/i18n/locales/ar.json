@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "ملعب السعودية",
+    "appName": "ركلة البداية",
     "loading": "جارٍ التحميل...",
     "retry": "إعادة المحاولة",
     "cancel": "إلغاء",
@@ -23,7 +23,7 @@
     "matches": "المباريات",
     "standings": "الترتيب",
     "favorites": "المفضلة",
-    "more": "المزيد"
+    "more": "الإعدادات"
   },
   "home": {
     "title": "الرئيسية",
@@ -34,7 +34,8 @@
     "topOfTable": "صدارة الترتيب",
     "favoriteTeam": "فريقك المفضل",
     "emptyToday": "لا توجد مباريات لدوري روشن السعودي اليوم",
-    "pullToRefresh": "اسحب للتحديث"
+    "pullToRefresh": "اسحب للتحديث",
+    "watchMatch": "مشاهدة المباراة"
   },
   "matches": {
     "title": "المباريات",
@@ -57,6 +58,7 @@
     "abandoned": "متوقفة"
   },
   "matchDetails": {
+    "screenTitle": "تفاصيل المباراة",
     "summary": "الملخص",
     "timeline": "الأحداث",
     "lineups": "التشكيلة",
@@ -103,12 +105,13 @@
     "lost": "خسر",
     "goalsFor": "له",
     "goalsAgainst": "عليه",
-    "goalDifference": "الفارق",
+    "goalDifference": "±",
     "points": "النقاط",
     "form": "آخر النتائج",
     "legendTitle": "دليل الرموز"
   },
   "team": {
+    "screenTitle": "الفريق",
     "overview": "نظرة عامة",
     "squad": "قائمة اللاعبين",
     "previousMatches": "المباريات السابقة",
@@ -148,7 +151,7 @@
     "permissionDenied": "الإشعارات معطّلة من إعدادات الجهاز. يمكنك تفعيلها من إعدادات النظام."
   },
   "settings": {
-    "title": "المزيد",
+    "title": "الإعدادات",
     "language": "اللغة",
     "arabic": "العربية",
     "english": "English",

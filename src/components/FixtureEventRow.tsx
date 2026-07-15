@@ -34,7 +34,14 @@ export function FixtureEventRow({ event, isHomeTeam, locale }: FixtureEventRowPr
 
   const isRed = event.type === 'red_card' || event.type === 'second_yellow_card';
   const isYellow = event.type === 'yellow_card';
-  const iconColor = isRed ? theme.colors.danger : isYellow ? theme.colors.warning : theme.colors.accent;
+  const isGoal = event.type === 'goal' || event.type === 'own_goal' || event.type === 'penalty_goal';
+  const iconColor = isRed
+    ? theme.colors.danger
+    : isYellow
+      ? theme.colors.warning
+      : isGoal
+        ? theme.colors.accentSecondary
+        : theme.colors.accent;
 
   const playerName = event.player ? (locale === 'ar' ? event.player.name.ar : event.player.name.en) : null;
   const relatedName = event.relatedPlayer

@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     gap: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
   },
   dateStripRow: {
     flexDirection: 'row',

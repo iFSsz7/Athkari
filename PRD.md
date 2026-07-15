@@ -1,11 +1,11 @@
-# Product Requirements Document — Saudi Match (ملعب السعودية)
+# Product Requirements Document — KickOFF (ركلة البداية)
 
 Status: Draft for engineering use. Branding, name, and visual identity are placeholders pending
 legal/marketing sign-off.
 
 ## 1. Summary
 
-Saudi Match is an Arabic-first, iOS-first mobile app for following the Saudi Pro League: live
+KickOFF is an Arabic-first, iOS-first mobile app for following the Saudi Pro League: live
 scores, fixtures, standings, team pages, and match notifications. It is inspired by the
 _functionality_ of apps like 365Scores, FotMob, and Sofascore but uses entirely original design,
 branding, copy, and code. No account is required to use core features.

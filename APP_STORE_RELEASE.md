@@ -1,12 +1,12 @@
-# App Store Release Guide — Saudi Match
+# App Store Release Guide — KickOFF
 
 This build has **not** been submitted to or accepted by Apple. This document prepares the project
 for testing and submission; it does not claim any review outcome.
 
 ## 1. What's already configured
 
-- `app.json` — bundle identifier placeholder `com.saudimatch.app`, deep-link scheme `saudimatch`,
-  universal-link placeholder domain `app.saudimatch.example`, notification/splash/Apple-Sign-In
+- `app.json` — bundle identifier placeholder `com.kickoff.app`, deep-link scheme `kickoff`,
+  universal-link placeholder domain `app.kickoff.example`, notification/splash/Apple-Sign-In
   plugins, generated placeholder icon/splash assets (`assets/images/`), and per-locale
   `CFBundleDisplayName` overrides (`src/i18n/locales/expo-plist-{ar,en}.json`).
 - `eas.json` — `development` / `preview` / `production` build profiles, and a `submit.production.ios`
@@ -22,7 +22,7 @@ for testing and submission; it does not claim any review outcome.
 3. **App Store Connect app record** — create the app, get its `ascAppId`, fill into `eas.json`.
 4. **Supabase project** — needed before `EXPO_PUBLIC_DATA_MODE=remote` is usable; see README/DATABASE.md.
 5. **Football data provider contract** — API-Football or Sportmonks; see `DATA_PROVIDER_SETUP.md`.
-6. **Final app name/icon/branding** — "ملعب السعودية" / "Saudi Match" are explicitly temporary
+6. **Final app name/icon/branding** — "ركلة البداية" / "KickOFF" are explicitly temporary
    names per the product brief; the generated icon is a placeholder mark (see
    `PRIVACY_AND_LICENSING_CHECKLIST.md`).
 
@@ -30,7 +30,7 @@ for testing and submission; it does not claim any review outcome.
 
 ```bash
 # Replace the placeholders once you have real values:
-#   ios.bundleIdentifier, android.package  -> your registered identifier (e.g. com.yourcompany.saudimatch)
+#   ios.bundleIdentifier, android.package  -> your registered identifier (e.g. com.yourcompany.kickoff)
 #   name / slug                             -> final app name
 #   scheme                                  -> keep unique to avoid deep-link collisions with other installed apps
 ```
@@ -73,8 +73,8 @@ Fill in `eas.json`'s `submit.production.ios` block first:
 
 ### App name
 
-- Arabic: ملعب السعودية
-- English: Saudi Match
+- Arabic: ركلة البداية
+- English: KickOFF
   _(placeholders — finalize per §2.6 before submission)_
 
 ### Subtitle
@@ -121,7 +121,7 @@ still required by Apple's size matrix) in **both** Arabic (RTL) and English:
 
 ## 8. App Review notes draft
 
-> Saudi Match is a football information app for the Saudi Pro League (fixtures, live scores,
+> KickOFF is a football information app for the Saudi Pro League (fixtures, live scores,
 > standings, team info). It does not include betting, gambling, or wagering features of any kind.
 > The app is fully usable without creating an account — optional sign-in (Sign in with Apple or
 > email link) only syncs favorite teams and notification preferences across devices. This build

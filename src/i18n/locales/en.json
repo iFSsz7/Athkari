@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Saudi Match",
+    "appName": "KickOFF",
     "loading": "Loading...",
     "retry": "Retry",
     "cancel": "Cancel",
@@ -23,7 +23,7 @@
     "matches": "Matches",
     "standings": "Standings",
     "favorites": "Favorites",
-    "more": "More"
+    "more": "Settings"
   },
   "home": {
     "title": "Home",
@@ -34,7 +34,8 @@
     "topOfTable": "Top of the table",
     "favoriteTeam": "Your favorite team",
     "emptyToday": "No Roshn Saudi League matches today",
-    "pullToRefresh": "Pull to refresh"
+    "pullToRefresh": "Pull to refresh",
+    "watchMatch": "Watch match"
   },
   "matches": {
     "title": "Matches",
@@ -57,6 +58,7 @@
     "abandoned": "Abandoned"
   },
   "matchDetails": {
+    "screenTitle": "Match details",
     "summary": "Summary",
     "timeline": "Timeline",
     "lineups": "Lineups",
@@ -109,6 +111,7 @@
     "legendTitle": "Legend"
   },
   "team": {
+    "screenTitle": "Team",
     "overview": "Overview",
     "squad": "Squad",
     "previousMatches": "Previous matches",
@@ -148,7 +151,7 @@
     "permissionDenied": "Notifications are disabled in your device settings. You can enable them from system settings."
   },
   "settings": {
-    "title": "More",
+    "title": "Settings",
     "language": "Language",
     "arabic": "العربية",
     "english": "English",

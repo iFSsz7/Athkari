@@ -1,4 +1,4 @@
-# Notifications — Saudi Match
+# Notifications — KickOFF
 
 ## 1. Client-side flow
 

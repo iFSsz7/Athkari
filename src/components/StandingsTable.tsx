@@ -14,7 +14,7 @@ interface StandingsTableProps {
   onPressTeam?: (teamId: string) => void;
 }
 
-const COLUMN_WIDTH = 34;
+const COLUMN_WIDTH = 40;
 const TEAM_COLUMN_WIDTH = 150;
 
 function zoneColorForPosition(competition: Competition | null, position: number): string | null {
@@ -44,7 +44,9 @@ export function StandingsTable({ rows, competition, favoriteTeamIds = [], locale
             {(['played', 'won', 'drawn', 'lost', 'goalDifference', 'points'] as const).map((key) => (
               <Text
                 key={key}
-                style={[styles.statCell, theme.typography.captionStrong, { color: theme.colors.textSecondary }]}
+                style={[styles.statCell, theme.typography.micro, { color: theme.colors.textSecondary }]}
+                numberOfLines={1}
+                maxFontSizeMultiplier={1}
               >
                 {t(`standings.${key === 'goalDifference' ? 'goalDifference' : key}`)}
               </Text>
@@ -128,7 +130,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     paddingVertical: 10,
   },
   headerRow: {

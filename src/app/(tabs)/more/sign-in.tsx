@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, paddingTop: 40 },
   appleButton: { height: 50, marginTop: 24 },
   form: { marginTop: 24, gap: 8 },
-  input: { borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, paddingVertical: 12 },
+  input: { borderWidth: 1, paddingHorizontal: 14, paddingVertical: 12 },
   button: { alignItems: 'center', justifyContent: 'center', marginTop: 8 },
   guestButton: { alignItems: 'center', marginTop: 32 },
 });

@@ -131,6 +131,6 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 40 },
   permissionCard: { padding: 16 },
-  card: { borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12, marginTop: 8 },
+  card: { borderWidth: 1, paddingHorizontal: 12, marginTop: 8 },
   teamSection: { marginTop: 16, gap: 6 },
 });

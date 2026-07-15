@@ -58,7 +58,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.more'),
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'menu' : 'menu-outline'} color={color} size={size} />
+            <Ionicons name={focused ? 'settings' : 'settings-outline'} color={color} size={size} />
           ),
         }}
       />

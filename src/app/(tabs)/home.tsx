@@ -1,10 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
+import { KickoffLogo } from '@/components/KickoffLogo';
 import { MatchCard } from '@/components/MatchCard';
 import { MatchCardSkeleton } from '@/components/LoadingSkeleton';
 import { OfflineBanner } from '@/components/OfflineBanner';
@@ -15,7 +17,7 @@ import { addDaysToDateKey, formatRelativeUpdatedAt, todayRiyadhDateKey } from '@
 import { useFixturesByDate } from '@/hooks/useFixturesByDate';
 import { useLiveFixtures } from '@/hooks/useLiveFixtures';
 import { useStandings } from '@/hooks/useStandings';
-import { useTeamDetails } from '@/hooks/useTeamDetails';
+import { useCompetitions, useTeamDetails } from '@/hooks/useTeamDetails';
 import { mockSeasonId } from '@/providers/football';
 import { useFavoritesStore } from '@/stores/useFavoritesStore';
 import { useAppTheme } from '@/theme/ThemeProvider';
@@ -36,6 +38,12 @@ export default function HomeScreen() {
   const yesterdayQuery = useFixturesByDate(yesterday);
   const tomorrowQuery = useFixturesByDate(tomorrow);
   const standings = useStandings(mockSeasonId);
+  const competitions = useCompetitions();
+  const competitionLabel = competitions.data?.[0]
+    ? locale === 'ar'
+      ? competitions.data[0].name.ar
+      : competitions.data[0].name.en
+    : undefined;
 
   const favoriteTeamIds = useFavoritesStore((s) => s.teamIds);
   const favoriteTeamId = favoriteTeamIds[0];
@@ -90,7 +98,20 @@ export default function HomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.colors.accent} />
         }
       >
-        <Text style={[theme.typography.title1, { color: theme.colors.textPrimary }]}>{t('home.title')}</Text>
+        <View style={styles.headerRow}>
+          <View style={styles.headerBrand}>
+            <KickoffLogo size={28} />
+            <Text style={[theme.typography.title2, { color: theme.colors.textPrimary }]}>{t('common.appName')}</Text>
+          </View>
+          <Pressable
+            onPress={() => router.push('/(tabs)/more/notifications')}
+            accessibilityRole="button"
+            accessibilityLabel={t('notifications.title')}
+            hitSlop={8}
+          >
+            <Ionicons name="notifications-outline" size={22} color={theme.colors.textSecondary} />
+          </Pressable>
+        </View>
         {lastUpdatedAt ? (
           <Text style={[theme.typography.micro, { color: theme.colors.textMuted }]}>
             {t('common.lastUpdated', { time: formatRelativeUpdatedAt(new Date(lastUpdatedAt).toISOString(), locale) })}
@@ -122,7 +143,14 @@ export default function HomeScreen() {
             <MatchCardSkeleton />
           ) : live.data && live.data.length > 0 ? (
             <View style={styles.cardList}>
-              {live.data.map((fixture) => (
+              <MatchCard
+                fixture={live.data[0]}
+                locale={locale}
+                variant="featured"
+                competitionLabel={competitionLabel}
+                onPress={(id) => router.push(`/match/${id}`)}
+              />
+              {live.data.slice(1).map((fixture) => (
                 <MatchCard
                   key={fixture.id}
                   fixture={fixture}
@@ -208,6 +236,16 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: 16, gap: 8 },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerBrand: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   section: { marginTop: 20 },
   cardList: { gap: 10 },
   favoriteCard: {

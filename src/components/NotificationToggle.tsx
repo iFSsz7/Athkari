@@ -31,7 +31,7 @@ export function NotificationToggle({ label, description, value, onValueChange, d
         onValueChange={onValueChange}
         disabled={disabled}
         accessibilityLabel={label}
-        trackColor={{ true: theme.colors.accent, false: theme.colors.border }}
+        trackColor={{ true: theme.colors.toggleActive, false: theme.colors.border }}
         thumbColor={palette.neutral0}
       />
     </View>

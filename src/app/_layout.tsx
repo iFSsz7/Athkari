@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { Alert } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useTranslation } from 'react-i18next';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuthBootstrap } from '@/hooks/useAuthBootstrap';
@@ -15,7 +16,7 @@ import '@/lib/notificationsConfig';
 import { useReactQueryNativeSetup } from '@/lib/reactQueryNativeSetup';
 import { preferencesStorage } from '@/lib/storage';
 import { useSettingsStore } from '@/stores/useSettingsStore';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider, useAppTheme } from '@/theme/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -68,6 +69,28 @@ function NotificationRouting() {
   return null;
 }
 
+function AppStack() {
+  const theme = useAppTheme();
+  const { t } = useTranslation();
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        headerStyle: { backgroundColor: theme.colors.surface },
+        headerTintColor: theme.colors.textPrimary,
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: theme.colors.background },
+      }}
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="match/[id]" options={{ headerShown: true, title: t('matchDetails.screenTitle') }} />
+      <Stack.Screen name="team/[id]" options={{ headerShown: true, title: t('team.screenTitle') }} />
+    </Stack>
+  );
+}
+
 export default function RootLayout() {
   useReactQueryNativeSetup();
   useAuthBootstrap();
@@ -79,12 +102,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
-            <Stack screenOptions={{ headerShown: false }}>
-              <Stack.Screen name="index" />
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen name="match/[id]" options={{ headerShown: true, title: '' }} />
-              <Stack.Screen name="team/[id]" options={{ headerShown: true, title: '' }} />
-            </Stack>
+            <AppStack />
             <NotificationRouting />
           </ThemeProvider>
         </QueryClientProvider>

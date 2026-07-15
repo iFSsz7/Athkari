@@ -28,7 +28,7 @@ final legal document.**
   the same way any news or reference site would name a public sports team. This is standard
   nominative use, not a trademark/logo reproduction.
 - **Stadium and city names as plain text**: same reasoning as club names.
-- **App name placeholders**: "ملعب السعودية" / "Saudi Match" — explicitly called out by the
+- **App name placeholders**: "ركلة البداية" / "KickOFF" — explicitly called out by the
   original brief as temporary; see §4.
 
 ## 3. Items requiring a decision or license before public release

@@ -16,8 +16,8 @@ export default function PrivacyPolicyScreen() {
         <Text style={[theme.typography.caption, { color: theme.colors.textSecondary }]}>{t('legal.draftNotice')}</Text>
       </View>
       <Text style={[theme.typography.body, { color: theme.colors.textPrimary, marginTop: 16 }]}>
-        Saudi Match (&ldquo;the App&rdquo;) is a placeholder product name. This draft Privacy Policy exists so the app
-        can be reviewed and tested before a final, legally-reviewed policy is published.
+        KickOFF (&ldquo;the App&rdquo;) is the app name. This draft Privacy Policy exists so the app can be reviewed and
+        tested before a final, legally-reviewed policy is published.
         {'\n\n'}
         Data we may collect: device identifier and Expo push token (for match notifications), optional account email
         (Sign in with Apple / email magic link), favorite team selections, and notification preferences. Guest usage

@@ -1,4 +1,4 @@
-# Architecture — Saudi Match
+# Architecture — KickOFF
 
 ## 1. High-level shape
 

@@ -77,6 +77,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     padding: 10,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
   },
 });

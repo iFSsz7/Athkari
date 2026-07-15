@@ -156,6 +156,6 @@ const styles = StyleSheet.create({
   actionsRow: { flexDirection: 'row', alignItems: 'center', gap: 20, marginTop: 16 },
   section: { paddingHorizontal: 16, marginTop: 20 },
   cardList: { gap: 10 },
-  squadCard: { borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 12 },
+  squadCard: { borderWidth: 1, paddingHorizontal: 12 },
   playerRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
 });

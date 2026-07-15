@@ -6,12 +6,13 @@ import type { LocalizedText } from '@/providers/football/types';
 import { palette } from '@/theme/tokens';
 
 const PLACEHOLDER_COLORS = [
-  palette.green600,
+  palette.purple500,
+  palette.green500,
   palette.blue400,
-  palette.amber600,
-  palette.red600,
+  palette.amber500,
+  palette.red500,
   palette.green700,
-  palette.neutral600,
+  palette.neutral500,
 ];
 
 function colorForId(id: string): string {

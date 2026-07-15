@@ -22,7 +22,9 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       language: DEFAULT_LANGUAGE,
-      appearance: 'system',
+      // KickOFF's brand identity is dark-first (see design tokens); users can still switch to
+      // light or system via Settings — this only changes the first-launch default.
+      appearance: 'dark',
       digitStyle: 'western',
       hasHydrated: false,
       setLanguage: (language) => set({ language }),

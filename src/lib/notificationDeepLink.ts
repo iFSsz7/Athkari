@@ -14,7 +14,7 @@ export type ParsedDeepLink = z.infer<typeof deepLinkSchema>;
 
 const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
-/** Accepts either `saudimatch://match/<id>` style URLs or a raw path like `/match/<id>`. */
+/** Accepts either `kickoff://match/<id>` style URLs or a raw path like `/match/<id>`. */
 export function parseNotificationDeepLink(rawUrl: unknown): ParsedDeepLink | null {
   if (typeof rawUrl !== 'string' || rawUrl.length === 0) return null;
 

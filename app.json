@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "Saudi Match",
-    "slug": "saudi-match",
+    "name": "KickOFF",
+    "slug": "kickoff",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "saudimatch",
+    "scheme": "kickoff",
     "userInterfaceStyle": "automatic",
-    "primaryColor": "#167C4A",
-    "backgroundColor": "#F7F8F9",
+    "primaryColor": "#7B5CFF",
+    "backgroundColor": "#0B0F14",
     "locales": {
       "ar": "./src/i18n/locales/expo-plist-ar.json",
       "en": "./src/i18n/locales/expo-plist-en.json"
     },
     "ios": {
-      "bundleIdentifier": "com.saudimatch.app",
+      "bundleIdentifier": "com.kickoff.app",
       "icon": "./assets/images/icon.png",
       "supportsTablet": false,
       "usesAppleSignIn": true,
@@ -22,12 +22,12 @@
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true
       },
-      "associatedDomains": ["applinks:app.saudimatch.example"]
+      "associatedDomains": ["applinks:app.kickoff.example"]
     },
     "android": {
-      "package": "com.saudimatch.app",
+      "package": "com.kickoff.app",
       "adaptiveIcon": {
-        "backgroundColor": "#167C4A",
+        "backgroundColor": "#0B0F14",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -36,7 +36,7 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "data": [{ "scheme": "https", "host": "app.saudimatch.example", "pathPrefix": "/" }],
+          "data": [{ "scheme": "https", "host": "app.kickoff.example", "pathPrefix": "/" }],
           "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
@@ -53,7 +53,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#167C4A",
+          "backgroundColor": "#0B0F14",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 140
         }
@@ -62,7 +62,7 @@
         "expo-notifications",
         {
           "icon": "./assets/images/android-icon-foreground.png",
-          "color": "#167C4A"
+          "color": "#7B5CFF"
         }
       ]
     ],
